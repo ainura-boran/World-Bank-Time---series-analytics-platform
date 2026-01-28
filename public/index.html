@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Analytics Platform</title>
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="title">
+        <h1>World Bank Time - series analytics platform</h1>
+        <p> This analytical platform visualizes World Bank economic indicators over time. Users can select a specific indicator, define a date range, and analyze trendsusing statistical metrics such as average, minimum, maximum, and standard deviation.
+        </p>
+      </div>
+
+      <div class="pill" id="statusPill">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Ready</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Controls</h2>
+
+        <form id="controls" class="form">
+          <div class="field">
+            <label>Field</label>
+            <select id="field">
+                <option value="field1">Population growth (%)</option>
+                <option value="field2">Inflation rate (%)</option>
+                <option value="field3">GDP (current USD)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Chart type</label>
+            <select id="chartType">
+              <option value="line">Line</option>
+              <option value="bar">Bar</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Start date</label>
+            <input id="start" type="date" />
+          </div>
+
+          <div class="field">
+            <label>End date</label>
+            <input id="end" type="date" />
+          </div>
+
+          <div class="alert" id="errorBox"></div>
+
+          <div class="actions">
+            <button class="btn btn-primary" id="loadBtn" type="submit">
+              <span class="spinner" id="spinner"></span>
+              <span>Load</span>
+            </button>
+
+            <button class="btn btn-ghost" id="quickBtn" type="button">
+              Quick range
+            </button>
+          </div>
+
+          <div class="footerNote">
+            Tip: World Bank indicators are yearly. Try from 2000-01-01 to 2022-01-01.
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Visualization</h2>
+        <div class="sub" id="subtitle">Pick a range and load data.</div>
+
+        <div class="chartWrap">
+          <canvas id="chart"></canvas>
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><div class="k">Average</div><div class="v" id="mAvg">—</div></div>
+          <div class="metric"><div class="k">Minimum</div><div class="v" id="mMin">—</div></div>
+          <div class="metric"><div class="k">Maximum</div><div class="v" id="mMax">—</div></div>
+          <div class="metric"><div class="k">Std Dev</div><div class="v" id="mStd">—</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
